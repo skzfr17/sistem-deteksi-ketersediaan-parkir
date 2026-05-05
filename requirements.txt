@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-multipart
+opencv-python
+numpy
+pillow
+ultralytics
+torch
+torchvision
+tqdm
+scipy
+matplotlib

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="text-align:center;">Inisialisasi Slot Parkir</h2>
+
+<div style="display:flex; gap:30px; margin-top:20px;">
+
+  <!-- KIRI -->
+  <div style="flex:2;">
+    <input type="file" id="fileUpload" accept="image/*, video/*"><br><br> <!-- Upload Gambar atau Video -->
+    <canvas id="canvas" style="border:1px solid #999; max-width:100%;"></canvas>
+
+    <div style="margin-top:10px;">
+      <button onclick="undoPoint()">Undo</button>
+      <button onclick="clearAll()">Hapus</button>
+    </div>
+  </div>
+
+  <!-- KANAN -->
+  <div style="flex:1; background:#e0e0e0; padding:15px;">
+    <h3>Koordinat Slot Parkir</h3>
+    <pre id="coordBox">Belum ada slot</pre>
+    <input type="file" id="importSlots" accept=".json"><br><br>
+    <button onclick="saveSlots()" style="width:100%;">Simpan Koordinat</button>
+  </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/init_slot.js') }}"></script>
+
+{% endblock %}

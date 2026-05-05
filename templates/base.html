@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Parkir</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-left">
+        <span class="brand">Sistem Parkir FMIPA</span>
+    </div>
+    <div class="nav-right">
+        <a href="/">Home</a>
+        <a href="/init-slot">Inisialisasi Slot</a>
+        <a href="/deteksi-kendaraan">Deteksi Kendaraan</a>
+    </div>
+</nav>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

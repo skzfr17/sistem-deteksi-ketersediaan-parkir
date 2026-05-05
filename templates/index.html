@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="home">
+    <h1>Sistem Deteksi Ketersediaan Parkir FMIPA UHO</h1>
+
+    <p class="subtitle">
+        Prototype sistem berbasis video menggunakan metode YOLO11
+        untuk mendeteksi ketersediaan slot parkir.
+    </p>
+
+    <div class="button-group">
+        <a href="/init-slot" class="btn">Inisialisasi Slot Parkir</a>
+        <a href="/deteksi-kendaraan" class="btn secondary">Deteksi Kendaraan</a>
+    </div>
+
+    <div class="info-box">
+        <h3>Deskripsi Singkat</h3>
+        <p>
+            Sistem ini memungkinkan admin menentukan area slot parkir
+            secara manual pada citra parkir, kemudian mendeteksi
+            kondisi slot parkir menggunakan video rekaman.
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="page-title">Deteksi & Pemantauan Slot Parkir</h2>
+
+<div class="monitor-container">
+
+  <!-- PANEL KIRI -->
+  <div class="left-panel">
+
+    <!-- SOURCE VIDEO -->
+    <div class="control-box">
+      <label><b>Sumber Video</b></label>
+      <div class="radio-group">
+        <label><input type="radio" name="mode" value="video" id="modeVideo" checked> Upload Video</label>
+        <label><input type="radio" name="mode" value="realtime" id="modeRealtime"> Real-time Camera</label>
+      </div>
+    </div>
+
+    <!-- UPLOAD VIDEO -->
+    <div class="control-box">
+      <label><b>File Video</b></label>
+      <input type="file" id="videoInput" accept="video/*">
+    </div>
+
+    <!-- AREA PARKIR -->
+    <div class="control-box row">
+      <label><b>Pilih Area Parkir</b></label>
+      <select id="areaSelect"></select>
+    </div>
+
+    <!-- KONTROL -->
+    <div class="control-box row">
+      <button id="btnStart" class="btn-start">Mulai Deteksi</button>
+      <button id="btnStop" class="btn-stop">Stop</button>
+    </div>
+
+    <!-- PREVIEW VIDEO -->
+    <div class="preview-box">
+      <p><b>Preview Deteksi Kendaraan</b></p>
+      <div class="video-preview" id="videoPreview">
+
+        <!-- elemen video stream -->
+        <img
+          id="videoStream"
+          src=""
+          style="width:100%; height:auto; display:none;"
+        />
+
+        <!-- placeholder -->
+        <span id="videoPlaceholder">
+          Tekan <b>Mulai Deteksi</b><br>Video akan tampil di sini
+        </span>
+
+      </div>
+    </div>
+
+    <!-- FPS -->
+    <div class="fps-box">
+      FPS: <span id="fpsValue">-</span>
+    </div>
+
+  </div>
+
+  <!-- PANEL KANAN -->
+  <div class="right-panel">
+
+    <h3>Monitoring Slot Parkir</h3>
+
+    <!-- RINGKASAN -->
+<div class="summary-box">
+
+  <p class="total">
+    Total Slot: <span id="totalSlot">0</span>
+  </p>
+
+  <p class="empty">
+    Kosong: <span id="emptySlot">0</span>
+  </p>
+
+  <p class="filled">
+    Terisi: <span id="filledSlot">0</span>
+  </p>
+
+  <!-- ANOMALI -->
+  <p class="anomaly" id="anomalyAlert" style="display:none;">
+    ⚠ <b>TERDETEKSI ANOMALI:</b><br>
+    <span id="anomalyList"></span>
+  </p>
+
+  <!-- PELANGGARAN -->
+  <p class="violation" id="violationAlert" style="display:none;">
+    🚨 <b>PELANGGARAN PARKIR:</b><br>
+    <span id="violationList"></span>
+  </p>
+
+</div>
+
+
+</div>
+
+<!-- link JS eksternal -->
+<script src="{{ url_for('static', filename='js/deteksi.js') }}"></script>
+
+{% endblock %}
